@@ -1,5 +1,0 @@
-insert into public.profiles (id, email)
-select id, lower(email)
-from auth.users
-where email is not null
-on conflict (id) do nothing;
