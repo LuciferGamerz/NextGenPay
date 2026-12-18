@@ -38,4 +38,8 @@
   "exclude": [
     "node_modules"
   ]
+<<<<<<< HEAD
 }
+=======
+}
+>>>>>>> b921e59 (Sync NextGenPay updates for Vercel deployment)

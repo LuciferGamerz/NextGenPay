@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 import Link from "next/link";
 import { ArrowRight, Headset, KeyRound, ShieldCheck, Smartphone } from "lucide-react";
 import { NoticeNote, PageHeading } from "@/components/ui";
@@ -78,3 +79,98 @@ export default function AccountPage() {
     </div>
   );
 }
+=======
+import Link from "next/link";
+import { ArrowRight, Headset, KeyRound, Mail, ShieldCheck, Smartphone } from "lucide-react";
+import { NoticeNote, PageHeading } from "@/components/ui";
+import { AccountSecuritySettings } from "@/components/account-security-settings";
+import { PhoneVerificationSettings } from "@/components/phone-verification-settings";
+
+const securityItems = [
+  {
+    icon: Mail,
+    title: "Email verification",
+    status: "Implemented; email setup required",
+    description: "Required before the first sign-in. Configure Supabase email delivery, confirmation templates, and allowed callback URLs."
+  },
+  {
+    icon: KeyRound,
+    title: "Password recovery",
+    status: "Implemented; email setup required",
+    description: "Users can request a password reset by email. Configure SMTP, the recovery template, and its callback URL in Supabase."
+  },
+  {
+    icon: ShieldCheck,
+    title: "Authenticator MFA",
+    status: "Implemented; enrollment optional",
+    description: "Optional authenticator-app codes add a second sign-in factor. Once enrolled, a code is required at sign-in; this is separate from mobile verification."
+  },
+  {
+    icon: Smartphone,
+    title: "Mobile verification",
+    status: "Implemented; WhatsApp setup required",
+    description: "An optional WhatsApp code confirms control of a mobile number. The app keeps email/password sign-in; this is not a second factor."
+  }
+];
+
+export default function AccountPage() {
+  return (
+    <div className="page-wrap">
+      <PageHeading
+        eyebrow="Profile & security"
+        title="Account access"
+        description="Manage email confirmation, password recovery, authenticator MFA, and optional mobile verification."
+      />
+
+      <div className="mb-6">
+        <NoticeNote>
+          Before enabling account access in production, configure Supabase email delivery and the WhatsApp authentication hook. Mobile verification is optional and requires Meta setup.
+        </NoticeNote>
+      </div>
+
+      <section className="panel mb-5 overflow-hidden border-[#4a4030] bg-[radial-gradient(ellipse_at_100%_0%,#292318_0%,#151619_42%,#101214_100%)] p-5 sm:p-7" aria-label="Account service status">
+        <div className="flex flex-wrap items-center justify-between gap-5">
+          <div className="max-w-xl">
+            <p className="eyebrow mb-2">Account access</p>
+            <h2 className="text-xl font-semibold tracking-tight sm:text-2xl">Pre-launch account setup.</h2>
+            <p className="mt-2 text-sm leading-relaxed text-[#a39b8e]">The app includes email confirmation, password recovery, opt-in authenticator MFA, and optional mobile verification. Production readiness still depends on provider setup, abuse controls, and operational review.</p>
+          </div>
+          <div className="flex items-center gap-3 rounded-xl border border-[#39342a] bg-[#111214]/75 px-4 py-3">
+            <span className="grid h-10 w-10 place-items-center rounded-xl border border-[#58492e] bg-[#221d13] text-[#e5c879]"><ShieldCheck size={19} /></span>
+            <div>
+              <p className="text-[10px] font-bold uppercase tracking-[.16em] text-[#928b80]">Service status</p>
+              <p className="mt-1 text-sm font-semibold text-[#e8d5a1]">Pre-launch</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section className="panel p-5 sm:p-7" aria-labelledby="security-heading">
+        <div className="mb-6">
+          <p className="eyebrow mb-1">Account safeguards</p>
+          <h2 id="security-heading" className="text-lg font-semibold">Verification & security</h2>
+          <p className="mt-1 text-xs leading-relaxed text-[#8d877c]">The app flow is implemented; configure email delivery and the signed WhatsApp hook before users can receive codes.</p>
+        </div>
+        <div className="grid gap-3 md:grid-cols-2">
+          {securityItems.map(({ icon: Icon, title, description, status }) => (
+            <article key={title} className="rounded-xl border border-line bg-[#111214] p-4">
+              <Icon size={18} className="mb-4 text-[#c8aa68]" />
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <h3 className="text-sm font-semibold">{title}</h3>
+                <span className="rounded-full bg-[#20201c] px-2.5 py-1 text-[10px] font-semibold text-[#aaa294]">{status}</span>
+              </div>
+              <p className="mt-2 text-xs leading-relaxed text-[#8d877c]">{description}</p>
+            </article>
+          ))}
+        </div>
+        <PhoneVerificationSettings />
+        <AccountSecuritySettings />
+        <div className="mt-6 flex flex-wrap gap-3 border-t border-line pt-5">
+          <Link href="/login" className="primary-btn inline-flex items-center gap-2 text-sm">Sign in or register <ArrowRight size={15} /></Link>
+          <Link href="/contact" className="primary-btn inline-flex items-center gap-2 text-sm"><Headset size={15} /> Contact us</Link>
+        </div>
+      </section>
+    </div>
+  );
+}
+>>>>>>> b921e59 (Sync NextGenPay updates for Vercel deployment)
